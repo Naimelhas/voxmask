@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VoxMask · Voice lab</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body>
+  <main>
+    <header class="top row">
+      <div class="brand">
+        <div>
+          <img class="wordmark" src="brand/VoxMask-Logo-Dark.svg" alt="VoxMask" width="140" height="22">
+          <div class="brand-sub">Voice lab &amp; settings</div>
+        </div>
+      </div>
+      <label class="row master-row">
+        <span id="masterText" class="muted">On</span>
+        <span class="switch"><input type="checkbox" id="master" aria-label="VoxMask on or off"><span class="track"></span></span>
+      </label>
+    </header>
+
+    <section class="card welcome" id="welcome" hidden>
+      <img class="welcome-logo" src="brand/VoxMask-Stacked-Dark.svg" alt="" width="200" height="105">
+      <h1>You're protected. Here's how VoxMask works.</h1>
+      <ol>
+        <li><strong>Pin it.</strong> Click the puzzle icon in your browser toolbar and pin VoxMask so you can see when it's active.</li>
+        <li><strong>Talk to any AI as usual.</strong> On ChatGPT, Claude, Gemini, Copilot, Grok and other AI sites your mic is disguised automatically. The icon shows <span class="badge">ON</span> while it works.</li>
+        <li><strong>Calls stay normal.</strong> Meet, Zoom, Teams, WhatsApp and other call sites are never changed unless you turn it on yourself.</li>
+        <li><strong>Manual control.</strong> Use the switch in the popup, or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>, to turn masking on or off for any site.</li>
+      </ol>
+      <p class="muted">If an AI tab was already open, reload it once so VoxMask can attach.</p>
+    </section>
+
+    <section class="card block" id="test">
+      <div class="block-head">
+        <h2>Hear your masked voice</h2>
+        <p class="muted">Record a short sample, then play it back in each tone. Nothing leaves your computer.</p>
+      </div>
+      <div class="rec row">
+        <button class="btn primary" id="recBtn" type="button">
+          <span class="rec-dot" aria-hidden="true"></span><span id="recLabel">Record 5 seconds</span>
+        </button>
+        <div class="meter" aria-hidden="true"><div class="meter-fill" id="meter"></div></div>
+        <button class="btn" id="playOriginal" type="button" disabled>Play my real voice</button>
+      </div>
+      <p class="muted small" id="recHint">Tip: read a sentence like you would ask an assistant.</p>
+      <div class="tones lab-tones" id="tones"></div>
+      <div class="lab-controls">
+        <div class="ctl">
+          <div class="row"><label for="fine">Pitch fine-tune</label><span id="fineVal" class="muted">0</span></div>
+          <input type="range" id="fine" min="-6" max="6" step="0.5" value="0">
+        </div>
+        <label class="ctl row">
+          <span><span class="ctl-title">Voiceprint scramble</span><span class="muted small block-line">Slow, natural pitch drift</span></span>
+          <span class="switch"><input type="checkbox" id="scramble"><span class="track"></span></span>
+        </label>
+        <label class="ctl row">
+          <span><span class="ctl-title">Live monitor</span><span class="muted small block-line">Hear yourself live. Use headphones.</span></span>
+          <span class="switch"><input type="checkbox" id="monitor"><span class="track"></span></span>
+        </label>
+      </div>
+      <p class="error" id="micError" hidden></p>
+    </section>
+
+    <section class="card block">
+      <div class="block-head">
+        <h2>Settings</h2>
+      </div>
+      <label class="setting row">
+        <span>
+          <span class="ctl-title">Show a small notice on the page</span>
+          <span class="muted small block-line">A short "Voice masked" message when masking starts.</span>
+        </span>
+        <span class="switch"><input type="checkbox" id="toast"><span class="track"></span></span>
+      </label>
+      <label class="setting row">
+        <span>
+          <span class="ctl-title">Block voice input VoxMask can't mask</span>
+          <span class="muted small block-line">A few sites use the browser's built-in speech recognition, which bypasses VoxMask. Turn this on to block it on masked sites instead of only warning you.</span>
+        </span>
+        <span class="switch"><input type="checkbox" id="blockSpeech"><span class="track"></span></span>
+      </label>
+
+      <div class="setting">
+        <span class="ctl-title">Your extra AI sites</span>
+        <span class="muted small block-line">VoxMask turns on automatically on these too. Enter a domain like <code>myagent.example.com</code>.</span>
+        <form class="row add-site" id="addSite">
+          <input type="text" id="siteInput" placeholder="example.com" autocomplete="off" spellcheck="false" aria-label="Domain">
+          <button class="btn" type="submit">Add</button>
+        </form>
+        <ul class="chips" id="customList"></ul>
+      </div>
+
+      <div class="setting">
+        <span class="ctl-title">Sites you set by hand</span>
+        <span class="muted small block-line">Choices you made with the popup switch or the shortcut.</span>
+        <ul class="chips" id="overrideList"></ul>
+      </div>
+
+      <details class="setting">
+        <summary>Built-in AI sites</summary>
+        <ul class="chips" id="aiList"></ul>
+      </details>
+      <details class="setting">
+        <summary>Call sites that are never changed automatically</summary>
+        <ul class="chips" id="callList"></ul>
+      </details>
+    </section>
+
+    <section class="card block honest">
+      <h2>What VoxMask can and can't do</h2>
+      <ul>
+        <li>It changes the pitch and timbre of your voice before the website receives it, so the AI service never gets your natural voice. Stronger tones (Giant, Pixie, Robot, Radio) change it the most.</li>
+        <li>It is a disguise, not a guarantee. Advanced speaker-recognition systems can sometimes still link recordings to a speaker, especially with light tones. Use a strong tone with scramble on for the most protection.</li>
+        <li>Your words, accent and speaking rhythm are not changed.</li>
+        <li>It works in Chromium browsers (Chrome, Edge, Brave, Opera, Arc). Desktop apps such as the ChatGPT or Claude desktop app and phone apps are not covered: use the website version for masked voice chats.</li>
+      </ul>
+    </section>
+    <p class="faint small footer"><img class="footer-mark" src="brand/VoxMask-Symbol-Dark.svg" alt="" width="33" height="16">VoxMask runs fully on your device. No audio, settings or usage data is ever sent anywhere.</p>
+  </main>
+  <script src="sites.js"></script>
+  <script src="engine.js"></script>
+  <script src="lab.js"></script>
+</body>
+</html>

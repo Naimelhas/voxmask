@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>VoxMask</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="row">
+    <div class="brand">
+      <div>
+        <img class="wordmark" src="brand/VoxMask-Logo-Dark.svg" alt="VoxMask" width="122" height="19">
+        <div class="brand-sub" id="masterLabel">Protecting your voice</div>
+      </div>
+    </div>
+    <div class="head-actions">
+    <button class="icon-btn" id="openLab" type="button" title="Voice lab &amp; settings" aria-label="Voice lab and settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+    </button>
+    <label class="switch" title="Turn VoxMask on or off everywhere">
+      <input type="checkbox" id="master" aria-label="VoxMask on or off">
+      <span class="track"></span>
+    </label>
+    </div>
+  </header>
+
+  <section class="card site" id="siteCard">
+    <div class="row">
+      <div class="site-info">
+        <div class="site-host" id="host">This page</div>
+        <span class="pill" id="statePill">Checking…</span>
+      </div>
+      <label class="switch" title="Mask my voice on this site">
+        <input type="checkbox" id="siteToggle" aria-label="Mask my voice on this site">
+        <span class="track"></span>
+      </label>
+    </div>
+    <p class="site-note muted" id="siteNote"></p>
+  </section>
+
+  <section>
+    <div class="row section-head">
+      <span class="label">Voice tone</span>
+      <button class="link" id="previewBtn" type="button">Hear the tones</button>
+    </div>
+    <div class="tones" id="tones" role="group" aria-label="Voice tone"></div>
+  </section>
+
+  <section class="card fine">
+    <div class="row">
+      <label for="fine" class="fine-label">Pitch fine-tune</label>
+      <span class="fine-val" id="fineVal">0</span>
+    </div>
+    <input type="range" id="fine" min="-6" max="6" step="0.5" value="0">
+    <div class="row toggle-row">
+      <div>
+        <div class="fine-label">Voiceprint scramble</div>
+        <div class="muted small">Slow pitch drift so your voice never sits still</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="scramble" aria-label="Voiceprint scramble">
+        <span class="track"></span>
+      </label>
+    </div>
+  </section>
+
+  <script src="sites.js"></script>
+  <script src="engine.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

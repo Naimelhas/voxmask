@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 80" width="164" height="80" role="img"><title>VoxMask</title><g transform="translate(2 -16) scale(1)"><g fill="none" stroke-linecap="round" stroke-width="10">
+<path stroke="#A395FF" d="M8 27 C39 27 44 85 80 85 C116 85 121 27 152 27"/>
+<path stroke="#43E5CF" d="M8 85 C39 85 44 27 80 27 C116 27 121 85 152 85"/>
+<path stroke="#A395FF" d="M80 85 C116 85 121 27 152 27"/>
+<path stroke="#43E5CF" stroke-width="8" d="M10 48v16 M24 54v4 M66 52v8 M80 43v26 M94 52v8 M136 54v4 M150 48v16"/>
+</g></g></svg>

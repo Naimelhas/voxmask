@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:">
+  <title>VoxMask</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="titlebar">
+    <img class="title-logo" src="brand/VoxMask-Logo-Dark.svg" alt="VoxMask" width="104" height="16">
+  </header>
+
+  <main>
+    <!-- Status -->
+    <section class="hero card" id="hero">
+      <div class="hero-top">
+        <div class="orb" id="orb" aria-hidden="true"><span class="ring"></span><img class="sym on" src="brand/VoxMask-Symbol-Dark.svg" alt=""><img class="sym off" src="brand/VoxMask-Symbol-White.svg" alt=""></div>
+        <div class="hero-text">
+          <div class="hero-title" id="heroTitle">Starting…</div>
+          <div class="hero-sub muted" id="heroSub"></div>
+        </div>
+      </div>
+      <div class="meter" aria-hidden="true"><div class="meter-fill" id="meter"></div></div>
+      <button class="btn primary wide" id="heroAction" type="button" hidden>Finish setup</button>
+      <label class="mask-row row">
+        <span>
+          <span class="ctl-title">Disguise my voice</span>
+          <span class="muted small block-line" id="maskSub">AI apps hear a masked voice.</span>
+        </span>
+        <span class="switch big"><input type="checkbox" id="maskOn" aria-label="Disguise my voice"><span class="track"></span></span>
+      </label>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button role="tab" class="tab" data-tab="voice" aria-selected="true">Voice</button>
+      <button role="tab" class="tab" data-tab="apps" aria-selected="false">AI apps</button>
+      <button role="tab" class="tab" data-tab="settings" aria-selected="false">Settings</button>
+    </nav>
+
+    <!-- Voice -->
+    <section class="panel" data-panel="voice">
+      <div class="tones" id="tones" role="group" aria-label="Voice tone"></div>
+      <div class="card ctl-card">
+        <div class="row"><label for="fine" class="ctl-title">Pitch fine-tune</label><span id="fineVal" class="muted">0</span></div>
+        <input type="range" id="fine" min="-6" max="6" step="0.5" value="0">
+        <label class="row sep">
+          <span><span class="ctl-title">Voiceprint scramble</span><span class="muted small block-line">Slow pitch drift so your voice never sits still</span></span>
+          <span class="switch"><input type="checkbox" id="scramble"><span class="track"></span></span>
+        </label>
+      </div>
+      <div class="card ctl-card">
+        <div class="row">
+          <span><span class="ctl-title">Hear yourself</span><span class="muted small block-line" id="labHint">Record 5 seconds, then click a tone to hear it.</span></span>
+          <button class="btn" id="recBtn" type="button"><span class="rec-dot" aria-hidden="true"></span><span id="recLabel">Record</span></button>
+        </div>
+        <button class="link" id="playReal" type="button" hidden>Play my real voice</button>
+      </div>
+    </section>
+
+    <!-- Apps -->
+    <section class="panel" data-panel="apps" hidden>
+      <p class="muted small intro">VoxMask starts by itself when an app marked as an AI app uses the microphone. Apps appear here after they have used your mic once.</p>
+      <ul class="apps" id="apps"></ul>
+      <div class="card route">
+        <div class="ctl-title">Send the masked voice to an AI app</div>
+        <ol class="small">
+          <li>Start a voice chat in the AI app once, so Windows lists it.</li>
+          <li>Open the Windows volume mixer and find the app.</li>
+          <li>Set its <b>Input device</b> to <b>CABLE Output (VB-Audio Virtual Cable)</b>.</li>
+        </ol>
+        <p class="muted small">Do this once per AI app. Calls and other apps keep your real microphone. Some AI apps also let you choose the microphone in their own settings.</p>
+        <button class="btn" id="openMixer" type="button">Open Windows volume mixer</button>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section class="panel" data-panel="settings" hidden>
+      <div class="card list">
+        <div class="setting">
+          <span class="ctl-title">When to run</span>
+          <div class="seg" role="radiogroup" aria-label="When to run">
+            <button type="button" role="radio" data-mode="auto">Automatically</button>
+            <button type="button" role="radio" data-mode="always">Always on</button>
+          </div>
+          <span class="muted small block-line" id="modeHint"></span>
+        </div>
+        <div class="setting">
+          <label class="ctl-title" for="mic">Your microphone</label>
+          <select id="mic"></select>
+          <span class="muted small block-line">The real microphone VoxMask listens to.</span>
+        </div>
+        <label class="setting row">
+          <span><span class="ctl-title">Start with Windows</span><span class="muted small block-line">Runs quietly in the tray.</span></span>
+          <span class="switch"><input type="checkbox" id="startWithWindows"><span class="track"></span></span>
+        </label>
+        <label class="setting row">
+          <span><span class="ctl-title">Notifications</span><span class="muted small block-line">Tell me when masking starts.</span></span>
+          <span class="switch"><input type="checkbox" id="notify"><span class="track"></span></span>
+        </label>
+        <div class="setting row">
+          <span><span class="ctl-title">Shortcut</span><span class="muted small block-line">Turn masking on or off from anywhere.</span></span>
+          <span id="shortcut" class="kbds"></span>
+        </div>
+        <div class="setting row">
+          <span><span class="ctl-title">Setup guide</span><span class="muted small block-line">Virtual mic and app routing.</span></span>
+          <button class="btn" id="openSetup" type="button">Open</button>
+        </div>
+      </div>
+      <div class="card honest">
+        <div class="ctl-title">What VoxMask can and can't do</div>
+        <ul class="small">
+          <li>It changes the pitch and timbre of your voice before the AI app receives it. Giant, Pixie, Robot and Radio change it the most.</li>
+          <li>It's a disguise, not a guarantee. Advanced speaker recognition can sometimes still link recordings, especially with light tones.</li>
+          <li>Your words, accent and rhythm are not changed.</li>
+          <li>Use headphones in live voice chats so the AI's own voice doesn't leak back into your mic.</li>
+        </ul>
+      </div>
+      <div class="footer row">
+        <span class="faint small ver"><img src="brand/VoxMask-Symbol-Dark.svg" alt="" width="25" height="12"><span id="version"></span></span>
+        <button class="link danger" id="quit" type="button">Quit VoxMask</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Setup -->
+  <div class="overlay" id="setup" hidden>
+    <div class="sheet">
+      <img class="sheet-logo" src="brand/VoxMask-Stacked-Dark.svg" alt="" width="160" height="84">
+      <h1>Set up VoxMask</h1>
+      <p class="muted">Three quick steps. You only do this once.</p>
+      <ol class="steps">
+        <li class="step" id="step1">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <div class="ctl-title">Install the free virtual mic (VB-CABLE)</div>
+            <p class="muted small">VoxMask sends your masked voice into it. Download it, unzip, right-click <b>VBCABLE_Setup_x64.exe</b>, choose <b>Run as administrator</b>, then click <b>Install Driver</b>.</p>
+            <div class="row left">
+              <button class="btn" id="dlCable" type="button">Download VB-CABLE</button>
+              <button class="btn" id="recheck" type="button">Check again</button>
+              <span class="status" id="cableStatus"></span>
+            </div>
+          </div>
+        </li>
+        <li class="step" id="step2">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <div class="ctl-title">Point your AI app at the virtual mic</div>
+            <p class="muted small">Start a voice chat in your AI app once. Then in the Windows volume mixer, set that app's <b>Input device</b> to <b>CABLE Output (VB-Audio Virtual Cable)</b>. Zoom, Teams, WhatsApp and other apps keep your real mic.</p>
+            <button class="btn" id="mixer2" type="button">Open volume mixer</button>
+          </div>
+        </li>
+        <li class="step" id="step3">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <div class="ctl-title">Check your AI app is listed</div>
+            <p class="muted small">ChatGPT, Claude, Copilot, Perplexity and other known AI apps are detected automatically. Anything else can be marked as an AI app in the <b>AI apps</b> tab.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="row right">
+        <button class="btn primary" id="setupDone" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../engine/engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

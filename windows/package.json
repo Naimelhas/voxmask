@@ -1,0 +1,48 @@
+{
+  "name": "voxmask",
+  "productName": "VoxMask",
+  "version": "1.0.1",
+  "description": "Disguise your voice for AI apps. Calls with people stay untouched.",
+  "main": "app/main.js",
+  "author": "VoxMask",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis zip --x64"
+  },
+  "build": {
+    "appId": "app.voxmask.desktop",
+    "productName": "VoxMask",
+    "files": [
+      "app/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "zip"
+      ],
+      "icon": "build/icon.ico",
+      "signExecutable": false,
+      "artifactName": "VoxMask-${version}-${os}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "VoxMask",
+      "runAfterFinish": true,
+      "artifactName": "VoxMask-Setup-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  }
+}
