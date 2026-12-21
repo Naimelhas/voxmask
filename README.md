@@ -24,6 +24,14 @@ Windows only sees that "Chrome" is using the mic, not which site is open, so the
 - **Hear yourself:** record 5 seconds and play it back in every tone.
 - **Private:** all processing is local, with no accounts, analytics or uploads.
 
+## Screenshots
+
+These show the Windows app.
+
+| Voice | AI apps | Settings |
+| --- | --- | --- |
+| <img src="docs/screenshots/windows-voice.png" alt="VoxMask Windows app, Voice tab: masking is on with the Pixie tone, and all 8 tones, pitch fine-tune and voiceprint scramble are shown" width="280"> | <img src="docs/screenshots/windows-ai-apps.png" alt="VoxMask Windows app, AI apps tab: Claude and Codex are masked automatically, other apps are untouched" width="280"> | <img src="docs/screenshots/windows-settings.png" alt="VoxMask Windows app, Settings tab: when to run, microphone, start with Windows, notifications and the Ctrl+Alt+M shortcut" width="280"> |
+
 ## Install
 
 - **Browser extension:** download this repository, open `chrome://extensions` (or `edge://extensions`), turn on **Developer mode**, click **Load unpacked** and pick the `extension` folder. Full steps in [`extension/README.md`](extension/README.md).
