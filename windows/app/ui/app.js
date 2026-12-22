@@ -75,7 +75,7 @@
     $('step1').classList.toggle('done', state.cableFound);
     $('cableStatus').textContent = state.cableFound ? 'Virtual mic found' : 'Not found yet';
     $('cableStatus').className = 'status ' + (state.cableFound ? 'ok' : 'bad');
-    const routed = state.apps.some((a) => a.agent);
+    const routed = state.apps.some((a) => a.agent && !a.pinned);
     $('step3').classList.toggle('done', routed);
     if (!s.setupDone && !setupDismissed) $('setup').hidden = false;
   }
@@ -115,7 +115,9 @@
         dot.textContent = '● Using the mic now · ';
         sp.appendChild(dot);
       }
-      sp.appendChild(document.createTextNode(a.agent ? 'AI app: masked automatically' : a.call ? 'Call app: untouched' : 'Not an AI app: untouched'));
+      if (a.pinned) sp.appendChild(document.createTextNode('Not seen on the mic yet · '));
+      const kind = a.kind === 'recorder' ? 'Recording app' : a.agent ? 'AI app' : a.call ? 'Call app' : 'Not an AI app';
+      sp.appendChild(document.createTextNode(kind + (a.agent ? ': masked automatically' : ': untouched')));
       nm.append(b, sp);
       const sw = document.createElement('label');
       sw.className = 'switch';

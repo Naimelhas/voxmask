@@ -10,6 +10,10 @@ VoxMask disguises your voice for AI apps on your computer, such as the ChatGPT, 
    2. **Point your AI app at the virtual mic.** Start a voice chat in the AI app once. In the Windows volume mixer (Settings > System > Sound > Volume mixer), set that app's **Input device** to **CABLE Output (VB-Audio Virtual Cable)**. You do this once per AI app.
    3. **Check your AI app is listed** in the *AI apps* tab. Known AI apps are detected automatically, and you can switch on any other app.
 
+### Testing with OBS Studio
+
+OBS Studio is always listed in the *AI apps* tab, switched on, so you can record the masked voice and listen back. Switch it off when you use OBS for anything else. OBS picks its microphone itself: in OBS, open **Settings > Audio** and set **Mic/Auxiliary Audio** to **CABLE Output (VB-Audio Virtual Cable)**, or add an *Audio Input Capture* source with that device. Then start recording, speak, and play the file back.
+
 ## How it works
 
 - **Automatic:** when an AI app starts using the microphone, VoxMask turns on, listens to your real mic, disguises your voice and feeds it to the virtual mic the AI app listens to. When the AI app stops, VoxMask releases your mic.

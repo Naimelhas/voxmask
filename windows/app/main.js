@@ -76,6 +76,7 @@ function activeAgents() {
 function appList() {
   return micApps
     .filter((a) => !agents.isSelf(a))
+    .concat(agents.pinnedApps(micApps))
     .map((a) => ({
       id: a.id,
       name: agents.displayName(a),
@@ -83,7 +84,9 @@ function appList() {
       active: a.active,
       agent: agents.isAgent(a, settings.agentOverrides),
       known: !!agents.knownAgent(a),
+      kind: agents.knownKind(a),
       call: agents.isCallApp(a),
+      pinned: !!a.pinned,
       last: a.last,
     }))
     .sort((x, y) => (y.agent - x.agent) || (y.active - x.active) || x.name.localeCompare(y.name));
@@ -306,7 +309,7 @@ function setSettings(patch) {
 
 function setAgent(id, value) {
   if (typeof id !== 'string') return;
-  const app0 = micApps.find((a) => a.id === id);
+  const app0 = micApps.find((a) => a.id === id) || agents.pinnedApps(micApps).find((a) => a.id === id);
   const auto = app0 ? !!agents.knownAgent(app0) : false;
   const next = Object.assign({}, settings.agentOverrides);
   if (value === auto) delete next[id]; else next[id] = !!value;
