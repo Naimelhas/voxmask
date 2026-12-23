@@ -1,0 +1,18 @@
+html, body { background: transparent; height: 100%; overflow: hidden; user-select: none; }
+body { display: flex; align-items: flex-end; justify-content: flex-end; padding: 10px; }
+.notice {
+  display: flex; align-items: center; gap: 14px; width: 100%; padding: 13px 18px 13px 16px;
+  border-radius: 12px 2px 12px 2px; corner-shape: bevel;
+  background: linear-gradient(135deg, rgba(122, 104, 255, 0.18), transparent 60%), rgba(14, 14, 20, 0.97);
+  border: 1px solid var(--accent-line);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+  opacity: 0; transform: translateY(10px);
+  transition: opacity 0.25s var(--ease), transform 0.35s var(--ease);
+}
+.notice.on { opacity: 1; transform: none; }
+.notice.off { border-color: var(--line-strong); }
+.notice.off .mark { opacity: 0.5; }
+.mark { width: 38px; height: auto; flex: none; }
+.text { min-width: 0; }
+.title { font: 400 12.5px/1.35 var(--display); letter-spacing: 0.02em; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.body { font-size: 12px; line-height: 1.4; color: var(--muted); margin-top: 3px; }

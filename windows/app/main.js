@@ -1,5 +1,5 @@
 'use strict';
-const { app, BrowserWindow, Tray, Menu, ipcMain, nativeImage, shell, Notification, globalShortcut, session, powerMonitor } = require('electron');
+const { app, BrowserWindow, Tray, Menu, ipcMain, nativeImage, shell, Notification, globalShortcut, session, powerMonitor, screen } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const { MicWatcher } = require('./micwatch');
@@ -117,8 +117,9 @@ function decide() {
       run = true;
       const names = act.map((a) => agents.displayName(a));
       if (settings.notify && names.length && settings.mode === 'auto') {
-        notify(settings.maskOn ? 'Masking your voice for ' + names.join(', ') : 'Passing your real voice to ' + names.join(', '),
-          settings.maskOn ? 'Tone: ' + toneName() + '. Press ' + SHORTCUT.replace('Control', 'Ctrl') + ' to switch masking off.' : 'Masking is off.');
+        showNotice(settings.maskOn ? 'Masking your voice for ' + names.join(', ') : 'Passing your real voice to ' + names.join(', '),
+          settings.maskOn ? 'Tone: ' + toneName() + '. Press ' + SHORTCUT.replace('Control', 'Ctrl') + ' to switch masking off.' : 'Masking is off.',
+          settings.maskOn);
       }
       lastAgentNames = names;
     }
@@ -157,6 +158,52 @@ function pushEngine() {
 
 function broadcast() {
   if (uiWin && !uiWin.isDestroyed()) uiWin.webContents.send('state', publicState());
+}
+
+// On-screen notice in the corner of the screen. It doesn't depend on Windows
+// notification settings or Focus Assist, so the user always sees that masking
+// started. Falls back to a Windows notification if the notice can't be shown.
+let noticeWin = null;
+let noticeTimer = null;
+const NOTICE_MS = 4500;
+function showNotice(title, body, live) {
+  try {
+    const W = 400;
+    const H = 112;
+    const area = screen.getPrimaryDisplay().workArea;
+    if (!noticeWin || noticeWin.isDestroyed()) {
+      noticeWin = new BrowserWindow({
+        width: W,
+        height: H,
+        show: false,
+        frame: false,
+        transparent: true,
+        resizable: false,
+        movable: false,
+        minimizable: false,
+        maximizable: false,
+        focusable: false,
+        skipTaskbar: true,
+        alwaysOnTop: true,
+        hasShadow: false,
+        backgroundColor: '#00000000',
+        webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true },
+      });
+      noticeWin.setAlwaysOnTop(true, 'screen-saver');
+      noticeWin.setIgnoreMouseEvents(true);
+      noticeWin.webContents.on('will-navigate', (e) => e.preventDefault());
+    }
+    noticeWin.setBounds({ x: area.x + area.width - W - 12, y: area.y + area.height - H - 12, width: W, height: H });
+    noticeWin.loadFile(path.join(__dirname, 'ui', 'notice.html'), {
+      query: { title, body, state: live ? 'on' : 'off', ms: String(NOTICE_MS) },
+    }).then(() => {
+      if (noticeWin && !noticeWin.isDestroyed()) noticeWin.showInactive();
+    }).catch(() => notify(title, body));
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => { if (noticeWin && !noticeWin.isDestroyed()) noticeWin.hide(); }, NOTICE_MS);
+  } catch (e) {
+    notify(title, body);
+  }
 }
 
 function notify(title, body) {
@@ -404,7 +451,7 @@ app.whenReady().then(() => {
   try {
     globalShortcut.register(SHORTCUT, () => {
       setSettings({ maskOn: !settings.maskOn });
-      notify(settings.maskOn ? 'Voice masking on' : 'Voice masking off', settings.maskOn ? 'Tone: ' + toneName() : 'AI apps hear your real voice.');
+      showNotice(settings.maskOn ? 'Voice masking on' : 'Voice masking off', settings.maskOn ? 'Tone: ' + toneName() : 'AI apps hear your real voice.', settings.maskOn);
     });
   } catch (e) { /* shortcut taken */ }
 
