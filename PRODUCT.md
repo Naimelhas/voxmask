@@ -45,7 +45,7 @@ Automatic, per-destination masking: it tells AI destinations apart from human ca
 
 ## Evidence on Hand
 
-- Windows app screenshots of the real install: `docs/screenshots/windows-voice.png`, `windows-ai-apps.png`, `windows-settings.png`.
+- README screenshots in `docs/screenshots/` (`*-v1.2.png`): Windows app Voice, AI apps and Settings tabs, extension popup and voice lab. They are rendered from the UI with sample data, not taken from a real install.
 - No testimonials, user counts or benchmarks exist; do not invent any.
 
 ## Product Principles
