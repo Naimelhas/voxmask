@@ -30,13 +30,13 @@ Windows only sees that "Chrome" is using the mic, not which site is open, so the
 
 | Voice | AI apps | Settings |
 | --- | --- | --- |
-| <img src="docs/screenshots/windows-voice.png" alt="VoxMask Windows app, Voice tab: masking is on with the Pixie tone, and all 8 tones, pitch fine-tune and voiceprint scramble are shown" width="280"> | <img src="docs/screenshots/windows-ai-apps.png" alt="VoxMask Windows app, AI apps tab: Claude and Codex are masked automatically, other apps are untouched" width="280"> | <img src="docs/screenshots/windows-settings.png" alt="VoxMask Windows app, Settings tab: when to run, microphone, start with Windows, notifications and the Ctrl+Alt+M shortcut" width="280"> |
+| <img src="docs/screenshots/windows-voice-v1.2.png" alt="VoxMask Windows app, Voice tab: masking is on with the Pixie tone, and all 8 tones, pitch fine-tune and voiceprint scramble are shown" width="280"> | <img src="docs/screenshots/windows-ai-apps-v1.2.png" alt="VoxMask Windows app, AI apps tab: Claude and Codex are masked automatically, other apps are untouched" width="280"> | <img src="docs/screenshots/windows-settings-v1.2.png" alt="VoxMask Windows app, Settings tab: when to run, microphone, start with Windows, notifications and the Ctrl+Alt+M shortcut" width="280"> |
 
 **Browser extension**
 
 | Popup | Voice lab |
 | --- | --- |
-| <img src="docs/screenshots/extension-popup.png" alt="VoxMask browser extension popup on claude.ai: masking your mic, Pixie tone selected, pitch fine-tune and voiceprint scramble" width="280"> | <img src="docs/screenshots/extension-voice-lab.png" alt="VoxMask voice lab: how VoxMask works, and recording a sample to hear it in every tone" width="460"> |
+| <img src="docs/screenshots/extension-popup-v1.2.png" alt="VoxMask browser extension popup on claude.ai: masking your mic, Pixie tone selected, pitch fine-tune and voiceprint scramble" width="280"> | <img src="docs/screenshots/extension-voice-lab-v1.2.png" alt="VoxMask voice lab: how VoxMask works, and recording a sample to hear it in every tone" width="460"> |
 
 ## Install
 
