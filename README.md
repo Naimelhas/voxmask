@@ -41,7 +41,7 @@ Windows only sees that "Chrome" is using the mic, not which site is open, so the
 ## Install
 
 - **Browser extension:** download this repository, open `chrome://extensions` (or `edge://extensions`), turn on **Developer mode**, click **Load unpacked** and pick the `extension` folder. Full steps in [`extension/README.md`](extension/README.md).
-- **Windows app:** build the installer from [`windows/`](windows/) (see below). On first run, a three-step guide sets up the free [VB-CABLE](https://vb-audio.com/Cable/) virtual mic and points your AI app at it. Full steps in [`windows/README.md`](windows/README.md).
+- **Windows app:** download **VoxMask-Setup .exe** from the [latest release](https://github.com/Naimelhas/voxmask/releases/latest) and run it, or build the installer yourself from [`windows/`](windows/) (see below). The installer isn't code-signed yet, so Windows SmartScreen may ask you to confirm: choose **More info**, then **Run anyway**. On first run, a three-step guide sets up the free [VB-CABLE](https://vb-audio.com/Cable/) virtual mic and points your AI app at it. Full steps in [`windows/README.md`](windows/README.md).
 
 ### Build the Windows app
 

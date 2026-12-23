@@ -1,11 +1,14 @@
 name: Windows installer
 
-# Builds VoxMask-Setup-<version>.exe on a Windows runner.
-# Pushing a tag such as v1.1.0 builds it and attaches it to a GitHub Release
-# of that name. Running it by hand (Actions > Windows installer > Run workflow)
-# only builds it and keeps the .exe as a run artifact.
+# Builds VoxMask-Setup-<version>.exe on a Windows runner and attaches it to
+# the GitHub Release. Publishing a release (Releases > Draft a new release,
+# tag such as v1.1.0) or pushing a v* tag starts it. Running it by hand
+# (Actions > Windows installer > Run workflow) only builds it and keeps the
+# .exe as a run artifact.
 
 on:
+  release:
+    types: [published]
   push:
     tags: ['v*']
   workflow_dispatch:
@@ -46,6 +49,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/VoxMask-Setup-*.exe --repo "$GITHUB_REPOSITORY" --clobber
+            exit 0
+          fi
           gh release create "$GITHUB_REF_NAME" dist/VoxMask-Setup-*.exe \
             --repo "$GITHUB_REPOSITORY" \
             --title "VoxMask $GITHUB_REF_NAME" \
