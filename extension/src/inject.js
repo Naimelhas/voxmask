@@ -261,8 +261,8 @@
           'box-shadow:0 12px 32px rgba(0,0,0,.45),0 0 22px -6px rgba(138,120,255,.7);' +
           'transition:opacity .2s ease,transform .2s ease;pointer-events:none}' +
           '.t.on{opacity:1;transform:translate(-50%,0)}' +
-          '.d{width:28px;height:14px;flex:none;display:block}' +
-          '</style><div class="t"><svg class="d" viewBox="0 0 164 80" aria-hidden="true"><g transform="translate(2 -16)" fill="none" stroke-linecap="round" stroke-width="10"><path stroke="#A395FF" d="M8 27 C39 27 44 85 80 85 C116 85 121 27 152 27"/><path stroke="#43E5CF" d="M8 85 C39 85 44 27 80 27 C116 27 121 85 152 85"/><path stroke="#A395FF" d="M80 85 C116 85 121 27 152 27"/><path stroke="#43E5CF" stroke-width="8" d="M10 48v16 M24 54v4 M66 52v8 M80 43v26 M94 52v8 M136 54v4 M150 48v16"/></g></svg><span class="m"></span></div>';
+          '.d{width:26px;height:14px;flex:none;display:block}' +
+          '</style><div class="t"><svg class="d" viewBox="0 0 110 58" aria-hidden="true"><path fill="#C0A1FF" d="M50.2129 0.0273438L38.6807 25.5762L34.3906 21.4561L16.1299 57.668H0V0.0273438H1.3252L1.32422 0L20.6123 0.0273438L15.5586 10.9736V22.3271L26.1611 0.0273438H30.9209L30.9248 0L50.2129 0.0273438Z"/><path fill="#43E5CF" d="M109.2 0V15.0439L90.2002 57.668H74.709L93.5303 15.4453H87.0283L68.207 57.668H52.7158L71.5371 15.4453H65.6318L46.2529 57.668H32.1045L25.9395 50.0127L35.8115 30.7471L40.1133 35.498L56.0693 0.0273438H56.626V0H109.2Z"/></svg><span class="m"></span></div>';
         toastHost._box = shadow.querySelector('.t');
         toastHost._msg = shadow.querySelector('.m');
       }

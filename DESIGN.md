@@ -46,6 +46,6 @@ Chamfers come from `corner-shape: bevel` with `border-radius`; Chromium before 1
 
 ## Assets
 
-Logo, stacked logo and symbol in `*/brand/` are the owner's own; use them as they are.
+The VoxMask mark (a slanted "VM" monogram, violet `#C0A1FF` and teal `#43E5CF`) is the owner's own, from 2026-12-23; all five colour versions are in `docs/brand/`. The app's `*/brand/` logo, stacked logo and symbol use the two-tone mark (white for the idle status orb) with the existing VoxMask wordmark. App, extension and tray icons put the two-tone mark on a `#0C0C11` chamfered square; the idle tray icon is a light grey mark on `#2a2a36`.
 
 `art/voice-wave.webp` (1600x600, about 31 KB, from the owner's "Violet Acoustic Mask in Darkness" artwork) sits behind the voice lab welcome card and the Windows setup sheet only. Keep a dark gradient between it and any text, and keep it off everyday screens.

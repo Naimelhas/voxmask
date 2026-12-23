@@ -38,8 +38,8 @@ Automatic, per-destination masking: it tells AI destinations apart from human ca
 
 ## Brand Commitments
 
-- Name: VoxMask. Logo, stacked logo and symbol (two crossing violet and teal waves with a level-meter motif) are the owner's own assets in `*/brand/`; do not redraw them.
-- Brand colours from the logo: violet `#A395FF`, teal `#43E5CF`.
+- Name: VoxMask. The mark is the owner's slanted "VM" monogram (from 2026-12-23; five colour versions in `docs/brand/`), used with the VoxMask wordmark in `*/brand/`; do not redraw it.
+- Brand colours from the logo: violet `#C0A1FF` (UI accent `#A395FF`), teal `#43E5CF`.
 - Voice: plain, honest and calm. The product states its limits openly ("a disguise, not a guarantee").
 - Binding visual reference from the owner (2026-12-23): a dark charcoal, violet-glow sci-fi HUD look with thin, wide-tracked uppercase labels, clipped-corner panels and buttons, and big bold numerals. Treated as mood, not a copy.
 
