@@ -2,16 +2,18 @@ name: Windows installer
 
 # Builds VoxMask-Setup-<version>.exe on a Windows runner and attaches it to
 # the GitHub Release. Publishing a release (Releases > Draft a new release,
-# tag such as v1.1.0) or pushing a v* tag starts it. Running it by hand
+# tag such as v1.1.0) starts it. Running it by hand
 # (Actions > Windows installer > Run workflow) only builds it and keeps the
 # .exe as a run artifact.
 
 on:
   release:
     types: [published]
-  push:
-    tags: ['v*']
   workflow_dispatch:
+
+concurrency:
+  group: windows-installer-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
