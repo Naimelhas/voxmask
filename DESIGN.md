@@ -38,7 +38,7 @@ Chamfers come from `corner-shape: bevel` with `border-radius`; Chromium before 1
 ## Components
 
 - Switch: chamfered slot, sliding block; on = violet gradient with glow.
-- Tone tile: uppercase name, muted hint; selected = violet border, faint violet wash, diamond marker top right.
+- Tone tile: line icon in a chamfered box (`tone-icons.js`, 24px grid, 1.7px round stroke), uppercase name, muted hint; selected = violet border, faint violet wash, violet icon box, diamond marker top right.
 - Slider: tick-marked rail (24 steps) with a chamfered white handle.
 - Level meter: segmented bar, deep violet to violet to teal.
 - Buttons: uppercase tracked labels; primary is a violet gradient, secondary is panel with a strong line that turns violet on hover.
