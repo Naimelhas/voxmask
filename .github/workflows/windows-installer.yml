@@ -1,0 +1,52 @@
+name: Windows installer
+
+# Builds VoxMask-Setup-<version>.exe on a Windows runner.
+# Pushing a tag such as v1.1.0 builds it and attaches it to a GitHub Release
+# of that name. Running it by hand (Actions > Windows installer > Run workflow)
+# only builds it and keeps the .exe as a run artifact.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: windows
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install build tools
+        run: npm install --no-audit --no-fund
+
+      - name: Build the installer
+        run: npx electron-builder --win nsis --x64 --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+      - name: Keep the installer as a run artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VoxMask-Setup
+          path: windows/dist/VoxMask-Setup-*.exe
+
+      - name: Attach it to a GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/VoxMask-Setup-*.exe \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "VoxMask $GITHUB_REF_NAME" \
+            --notes "Windows installer for VoxMask. Download VoxMask-Setup .exe below, run it, and follow the three-step setup on first start. The installer isn't code-signed yet, so Windows SmartScreen may ask you to confirm: choose More info, then Run anyway. The browser extension is in the extension folder of this repository."
