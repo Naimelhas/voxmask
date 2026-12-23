@@ -18,8 +18,12 @@ h2 { font: 400 15px/1.35 var(--display); letter-spacing: 0.03em; margin: 0; }
 .block-head p { margin: 4px 0 0; }
 .welcome {
   padding: 22px 24px; border-radius: 14px 2px 14px 2px; border-color: var(--accent-line);
-  background: radial-gradient(500px 220px at 100% 0%, rgba(122, 104, 255, 0.16), transparent 70%), var(--panel);
+  background:
+    linear-gradient(90deg, rgba(20, 20, 27, 0.97) 38%, rgba(20, 20, 27, 0.72) 62%, rgba(20, 20, 27, 0.15)),
+    url("art/voice-wave.webp") right center / cover no-repeat,
+    var(--panel);
 }
+.welcome > h1, .welcome > ol, .welcome > p { max-width: 560px; }
 .welcome ol li::marker { color: var(--accent); font-family: var(--display); font-size: 11px; }
 .welcome ol { margin: 0 0 10px; padding-left: 20px; display: grid; gap: 8px; }
 .welcome p { margin: 0; }

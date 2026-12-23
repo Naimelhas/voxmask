@@ -166,7 +166,9 @@ select:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(1
 .sheet {
   width: 100%; max-width: 520px; padding: 20px;
   background:
-    radial-gradient(420px 200px at 100% 0%, rgba(122, 104, 255, 0.16), transparent 70%),
+    linear-gradient(180deg, rgba(20, 20, 27, 0) 90px, var(--panel) 300px),
+    linear-gradient(90deg, rgba(20, 20, 27, 0.55), rgba(20, 20, 27, 0) 60%),
+    url("art/voice-wave.webp") 72% 0 / 860px auto no-repeat,
     var(--panel);
   border: 1px solid var(--line-strong); border-radius: 16px 3px 16px 3px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);

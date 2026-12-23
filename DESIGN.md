@@ -47,3 +47,5 @@ Chamfers come from `corner-shape: bevel` with `border-radius`; Chromium before 1
 ## Assets
 
 Logo, stacked logo and symbol in `*/brand/` are the owner's own; use them as they are.
+
+`art/voice-wave.webp` (1600x600, about 31 KB, from the owner's "Violet Acoustic Mask in Darkness" artwork) sits behind the voice lab welcome card and the Windows setup sheet only. Keep a dark gradient between it and any text, and keep it off everyday screens.
