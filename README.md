@@ -55,3 +55,5 @@ VoxMask is a disguise, not a guarantee. Modern speaker-recognition systems look 
 ## License
 
 [MIT](LICENSE)
+
+The Michroma display font bundled in `extension/src/fonts/` and `windows/app/ui/fonts/` is by The Michroma Project Authors, under the SIL Open Font License 1.1 (see `OFL.txt` in those folders).

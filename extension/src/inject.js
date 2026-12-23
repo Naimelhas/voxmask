@@ -255,9 +255,10 @@
           ':host{all:initial}' +
           '.t{position:fixed;z-index:2147483647;left:50%;bottom:28px;transform:translate(-50%,12px);opacity:0;' +
           'display:flex;align-items:center;gap:10px;max-width:min(520px,calc(100vw - 32px));padding:10px 16px 10px 12px;' +
-          'border-radius:999px;background:rgba(16,22,49,.94);color:#f4f4fb;backdrop-filter:blur(12px);' +
-          'font:500 13px/1.35 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;' +
-          'box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.08) inset;' +
+          'border-radius:10px 2px 10px 2px;corner-shape:bevel;background:rgba(14,14,20,.95);color:#edecf4;' +
+          'border:1px solid rgba(163,149,255,.45);backdrop-filter:blur(12px);' +
+          'font:600 12px/1.35 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;letter-spacing:.04em;' +
+          'box-shadow:0 12px 32px rgba(0,0,0,.45),0 0 22px -6px rgba(138,120,255,.7);' +
           'transition:opacity .2s ease,transform .2s ease;pointer-events:none}' +
           '.t.on{opacity:1;transform:translate(-50%,0)}' +
           '.d{width:28px;height:14px;flex:none;display:block}' +

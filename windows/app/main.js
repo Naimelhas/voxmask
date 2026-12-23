@@ -212,11 +212,11 @@ function showUi() {
     minHeight: 560,
     show: false,
     title: 'VoxMask',
-    backgroundColor: '#0b0f22',
+    backgroundColor: '#0c0c11',
     icon: iconPath('icon.png'),
     autoHideMenuBar: true,
     titleBarStyle: 'hidden',
-    titleBarOverlay: { color: '#0b0f22', symbolColor: '#c9cce0', height: 40 },
+    titleBarOverlay: { color: '#0c0c11', symbolColor: '#c9c7d8', height: 40 },
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
