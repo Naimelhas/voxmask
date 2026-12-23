@@ -19,7 +19,7 @@ Windows only sees that "Chrome" is using the mic, not which site is open, so the
 
 - **Automatic:** turns on the moment an AI site or app starts using your mic, and off again when it stops.
 - **Manual:** switch it on or off any time, with **Alt+Shift+V** in the browser or **Ctrl+Alt+M** on Windows.
-- **8 tones:** Shadow, Mist, Bright, Velvet, Giant, Pixie, Robot and Radio, plus a pitch fine-tune slider.
+- **8 tones, each with its own icon:** Shadow, Mist, Bright, Velvet, Giant, Pixie, Robot and Radio, plus a pitch fine-tune slider.
 - **Voiceprint scramble:** a slow, irregular pitch drift so your voice never sits at one steady pitch.
 - **Hear yourself:** record 5 seconds and play it back in every tone.
 - **Private:** all processing is local, with no accounts, analytics or uploads.

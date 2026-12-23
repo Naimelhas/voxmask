@@ -1,7 +1,7 @@
 Unicode true
 !include "MUI2.nsh"
 !define APPNAME "VoxMask"
-!define VERSION "1.1.0"
+!define VERSION "1.2.0"
 !define UNKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\VoxMask"
 Name "${APPNAME}"
 OutFile "..\dist\VoxMask-Setup-${VERSION}.exe"

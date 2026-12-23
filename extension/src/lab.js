@@ -100,6 +100,8 @@
       const h = document.createElement('span');
       h.className = 'th';
       h.textContent = t.hint;
+      const ic = globalThis.__voxmaskToneIcon ? globalThis.__voxmaskToneIcon(t.id) : null;
+      if (ic) b.append(ic);
       b.append(n, h);
       b.addEventListener('click', () => {
         save({ tone: t.id });

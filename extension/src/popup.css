@@ -32,3 +32,6 @@ body {
 .icon-btn:hover { color: var(--text); border-color: var(--accent-line); }
 .icon-btn svg { width: 16px; height: 16px; }
 body.off .tones, body.off .fine { opacity: 0.5; }
+.tone .ti { width: 26px; height: 26px; }
+.tone .ti svg { width: 15px; height: 15px; }
+.tone:has(.ti) { column-gap: 9px; padding: 7px 9px; }
