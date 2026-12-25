@@ -200,6 +200,99 @@ code.k { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-w
 .gh-url { font: 12.5px ui-monospace, "Cascadia Code", Consolas, monospace; }
 .gh-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 
+/* Voice flow banner */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.flowcard {
+  position: relative; overflow: hidden; padding: 30px 28px 22px;
+  background:
+    radial-gradient(420px 220px at 50% 50%, rgba(122, 104, 255, 0.14), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.018), transparent 70%), var(--panel);
+}
+.flowgrid { display: grid; grid-template-columns: 120px minmax(80px, 1fr) 150px minmax(80px, 1fr) 360px; align-items: center; }
+.node { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; position: relative; z-index: 1; }
+.node-label { margin-top: 10px; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; }
+.node-sub { color: var(--muted); font-size: 12.5px; }
+.mic {
+  width: 64px; height: 64px; display: grid; place-items: center; color: #f5c451; position: relative;
+  border-radius: 12px 3px 12px 3px; corner-shape: bevel;
+  background: rgba(245, 196, 81, 0.07); border: 1px solid rgba(245, 196, 81, 0.35);
+}
+.mic svg { width: 28px; height: 28px; }
+.mic::after {
+  content: ""; position: absolute; inset: -7px; border-radius: 15px 4px 15px 4px; corner-shape: bevel;
+  border: 1px solid rgba(245, 196, 81, 0.4); animation: ping 2s var(--ease) infinite;
+}
+@keyframes ping { 0% { transform: scale(0.92); opacity: 0.9; } 100% { transform: scale(1.25); opacity: 0; } }
+.vm {
+  width: 92px; height: 92px; display: grid; place-items: center; position: relative;
+  border-radius: 16px 4px 16px 4px; corner-shape: bevel;
+  background: #14122a; border: 1px solid var(--accent-line);
+  box-shadow: 0 0 34px rgba(138, 120, 255, 0.55), 0 0 0 1px rgba(163, 149, 255, 0.2) inset;
+  animation: vmglow 2.4s ease-in-out infinite;
+}
+.vm img { width: 58px; height: auto; position: relative; }
+.vm-spin {
+  position: absolute; inset: -10px; border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 70%, rgba(67, 229, 207, 0.85) 85%, transparent 100%);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  mask: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  animation: spin 3.2s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes vmglow { 0%, 100% { box-shadow: 0 0 26px rgba(138, 120, 255, 0.45), 0 0 0 1px rgba(163, 149, 255, 0.2) inset; } 50% { box-shadow: 0 0 44px rgba(138, 120, 255, 0.75), 0 0 0 1px rgba(163, 149, 255, 0.35) inset; } }
+.seg { position: relative; height: 110px; margin: 0 -14px; }
+.wave { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.wave path { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.wave .w2 { opacity: 0.6; }
+.wave .w3 { opacity: 0.35; }
+.wave .flow { animation: flow 1.6s linear infinite; }
+.w-masked .flow { animation-duration: 2.4s; }
+.w-raw { filter: drop-shadow(0 0 6px rgba(245, 160, 110, 0.55)); }
+.w-masked { filter: drop-shadow(0 0 6px rgba(138, 120, 255, 0.6)); }
+@keyframes flow { to { transform: translateX(-100px); } }
+.seg-tag {
+  position: absolute; left: 50%; bottom: -4px; transform: translateX(-50%); white-space: nowrap;
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em;
+}
+.seg-tag.raw { color: #f5b46a; }
+.seg-tag.masked { color: var(--accent); }
+.ai-cloud { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; width: 100%; }
+.ai {
+  display: flex; align-items: center; gap: 9px; padding: 8px 12px 8px 8px;
+  background: var(--panel-2); border: 1px solid var(--line-strong);
+  border-radius: var(--cut-s) 2px var(--cut-s) 2px; corner-shape: bevel;
+  box-shadow: 0 8px 22px -14px rgba(138, 120, 255, 0.9);
+  animation: float 4.6s ease-in-out infinite;
+}
+.ai:nth-child(even) { transform: translateX(14px); animation-name: float-r; }
+.ai-mark {
+  width: 28px; height: 28px; flex: none; display: grid; place-items: center;
+  border-radius: 5px 2px 5px 2px; corner-shape: bevel; background: #0f0f15; border: 1px solid var(--line);
+}
+.ai-mark svg { width: 17px; height: 17px; }
+.ai-dot { width: 8px; height: 8px; transform: rotate(45deg); background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.ai-name { font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; white-space: nowrap; }
+.ai-1 { animation-delay: -0.4s; } .ai-2 { animation-delay: -1.7s; } .ai-3 { animation-delay: -2.9s; } .ai-4 { animation-delay: -0.9s; }
+.ai-5 { animation-delay: -3.6s; } .ai-6 { animation-delay: -2.2s; } .ai-7 { animation-delay: -1.2s; } .ai-8 { animation-delay: -4.1s; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes float-r { 0%, 100% { transform: translate(14px, 0); } 50% { transform: translate(14px, -6px); } }
+.flow-note { margin: 18px 0 0; text-align: center; font-size: 13px; }
+
+@media (max-width: 1000px) {
+  .flowgrid { grid-template-columns: 110px minmax(60px, 1fr) 130px minmax(60px, 1fr) 300px; }
+  .ai { padding: 7px 10px 7px 7px; }
+  .ai-name { font-size: 10px; letter-spacing: 0.1em; }
+}
+@media (max-width: 860px) {
+  .flowcard { padding: 26px 18px 20px; }
+  .flowgrid { grid-template-columns: 1fr; justify-items: center; }
+  .seg { width: 110px; height: 90px; margin: 4px 0; }
+  .seg .wave { inset: auto; left: 50%; top: 50%; width: 90px; height: 110px; transform: translate(-50%, -50%) rotate(90deg); }
+  .seg-tag { left: calc(50% + 66px); bottom: auto; top: 50%; transform: translateY(-50%); }
+  .node-ai { width: 100%; max-width: 420px; margin-top: 6px; }
+  .ai:nth-child(even) { transform: none; animation-name: float; }
+}
+
 /* Features */
 .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .tile {
