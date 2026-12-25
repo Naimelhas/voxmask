@@ -249,7 +249,7 @@ code.k { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-w
 .w-masked .flow { animation-duration: 2.4s; }
 .w-raw { filter: drop-shadow(0 0 6px rgba(245, 160, 110, 0.55)); }
 .w-masked { filter: drop-shadow(0 0 6px rgba(138, 120, 255, 0.6)); }
-@keyframes flow { to { transform: translateX(-100px); } }
+@keyframes flow { from { transform: translateX(-100px); } to { transform: translateX(0); } }
 .seg-tag {
   position: absolute; left: 50%; bottom: -4px; transform: translateX(-50%); white-space: nowrap;
   font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em;
