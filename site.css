@@ -317,6 +317,33 @@ code.k { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-w
 .shot img { display: block; width: 100%; height: auto; border-radius: 4px; }
 .shot figcaption { margin: 10px 4px 2px; font-size: 12.5px; color: var(--muted); }
 
+/* Demo video */
+[hidden] { display: none !important; }
+.demo { margin: 0; padding: 10px; border-color: var(--accent-line); }
+.demo-frame { position: relative; }
+.demo video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--bg); border-radius: 4px; }
+.demo-play {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 84px; height: 84px; display: grid; place-items: center; padding: 0; cursor: pointer; color: #fff;
+  border-radius: 16px 4px 16px 4px; corner-shape: bevel;
+  border: 1px solid rgba(196, 188, 255, 0.55); background: linear-gradient(180deg, #9c8cff, var(--accent-deep));
+  box-shadow: 0 0 34px rgba(138, 120, 255, 0.55);
+  transition: filter 0.18s var(--ease);
+}
+.demo-play:hover { filter: brightness(1.12); }
+.demo-play svg { width: 36px; height: 36px; }
+.demo figcaption { margin: 12px 6px 4px; font-size: 13px; color: var(--muted); }
+
+/* Contact banner */
+.contact {
+  padding: 32px 34px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  border-color: var(--accent-line);
+  background: radial-gradient(520px 240px at 88% 50%, rgba(122, 104, 255, 0.2), transparent 70%), var(--panel);
+}
+.contact h2 { margin-top: 6px; font-size: 22px; }
+.contact p { margin: 8px 0 0; }
+.contact .btn { flex: none; padding: 14px 24px; }
+
 /* Honest limits */
 .honest { padding: 24px 26px; display: grid; grid-template-columns: 220px 1fr; gap: 20px; }
 .honest p { margin: 0 0 8px; color: #d0cede; }
@@ -339,6 +366,7 @@ footer a { color: var(--muted); }
     linear-gradient(180deg, rgba(20, 20, 27, 0.65), rgba(20, 20, 27, 0.97) 55%),
     url("art/voice-wave.webp") center top / auto 260px no-repeat, var(--panel); }
   .downloads, .honest { grid-template-columns: 1fr; }
+  .contact { flex-direction: column; align-items: flex-start; padding: 26px 22px; }
   .gh { grid-template-columns: auto 1fr; }
   .gh-actions { grid-column: 1 / -1; justify-content: flex-start; }
   .dl { padding: 22px 18px; }
@@ -347,7 +375,9 @@ footer a { color: var(--muted); }
 @media (max-width: 520px) {
   .features, .shots { grid-template-columns: 1fr; }
   .shots .shot { max-width: 340px; justify-self: center; width: 100%; }
-  .actions .btn, .gh-actions .btn { width: 100%; }
+  .actions .btn, .gh-actions .btn, .contact .btn { width: 100%; }
+  .demo-play { width: 62px; height: 62px; }
+  .demo-play svg { width: 28px; height: 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }

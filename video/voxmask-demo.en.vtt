@@ -1,0 +1,93 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:05.735
+Every time you speak to an AI assistant,
+you share more than just words.
+
+2
+00:00:06.100 --> 00:00:08.596
+You also share something deeply personal.
+
+3
+00:00:09.000 --> 00:00:10.643
+The sound of your voice.
+
+4
+00:00:11.600 --> 00:00:15.845
+I built VoxMask to help you
+protect that part of your identity.
+
+5
+00:00:16.300 --> 00:00:22.913
+It changes your microphone audio on your own
+computer, before it reaches supported AI services.
+
+6
+00:00:23.400 --> 00:00:24.872
+Listen to the difference.
+
+7
+00:00:26.600 --> 00:00:28.300
+[Original]
+Can you help me plan my day?
+
+8
+00:00:30.350 --> 00:00:32.100
+[VoxMask enabled: Robot]
+Can you help me plan my day?
+
+9
+00:00:33.950 --> 00:00:35.700
+[VoxMask enabled: Pixie]
+Can you help me plan my day?
+
+10
+00:00:36.400 --> 00:00:42.395
+Choose from eight voice tones, fine-tune the pitch,
+and preview the result in the Voice Lab.
+
+11
+00:00:43.700 --> 00:00:50.185
+For an added layer of disguise, Voiceprint Scramble
+introduces irregular variation in pitch.
+
+12
+00:00:51.000 --> 00:00:58.723
+Once it’s configured, VoxMask activates automatically
+when a supported AI app starts using your microphone.
+
+13
+00:00:59.200 --> 00:01:03.659
+When you return to an ordinary call,
+you can keep your natural voice.
+
+14
+00:01:04.700 --> 00:01:07.623
+VoxMask is available as a Windows app.
+
+15
+00:01:08.000 --> 00:01:12.779
+It works locally, without a separate account
+or cloud-based voice processing.
+
+16
+00:01:13.800 --> 00:01:20.349
+Voice masking can’t guarantee anonymity, but it
+gives you more control over what an AI hears.
+
+17
+00:01:20.800 --> 00:01:23.168
+VoxMask is free and open source.
+
+18
+00:01:23.600 --> 00:01:24.816
+Try it today.
+
+19
+00:01:25.100 --> 00:01:26.039
+Your voice.
+
+20
+00:01:26.300 --> 00:01:27.324
+Your choice.
