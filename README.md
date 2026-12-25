@@ -5,10 +5,10 @@
 <p align="center"><b>Disguise your voice for AI assistants and voice agents, automatically.<br>Calls with people stay untouched.</b></p>
 
 <p align="center">
-  <a href="https://github.com/Naimelhas/voxmask/blob/main/docs/demo/voxmask-demo.mp4"><img src="docs/demo/voxmask-demo-poster.jpg" alt="Watch the VoxMask demo video (1 min 31 s)" width="720"></a>
+  <a href="https://cdn.jsdelivr.net/gh/Naimelhas/voxmask@main/docs/demo/voxmask-demo.mp4"><img src="docs/demo/voxmask-demo-poster.jpg" alt="Watch the VoxMask demo video (1 min 31 s)" width="720"></a>
 </p>
 
-<p align="center"><b><a href="https://github.com/Naimelhas/voxmask/blob/main/docs/demo/voxmask-demo.mp4">Watch the Windows app demo</a></b> (1:31, with sound)<br><sub>The voices are synthetic. The app was filmed in a test environment with simulated Claude and Zoom mic sessions.</sub></p>
+<p align="center"><b><a href="https://cdn.jsdelivr.net/gh/Naimelhas/voxmask@main/docs/demo/voxmask-demo.mp4">Watch the Windows app demo</a></b> (1:31, with sound)<br><sub>The voices are synthetic. The app was filmed in a test environment with simulated Claude and Zoom mic sessions.</sub></p>
 
 VoxMask changes your voice before an AI service hears it, so ChatGPT, Claude, Gemini, Copilot and other voice agents never receive your natural voice. Meetings and calls with people (Zoom, Teams, Meet, WhatsApp) keep your real microphone. Everything runs on your own computer and nothing is sent anywhere.
 
